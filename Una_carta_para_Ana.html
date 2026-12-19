@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#171923">
+  <title>Una carta para mi querida Ana</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@400;500;600&display=swap');
+
+    :root {
+      --night: #171923;
+      --night-soft: #222431;
+      --paper: #f5f0e7;
+      --paper-deep: #ebe2d5;
+      --ink: #302d31;
+      --muted: #777078;
+      --wine: #873e52;
+      --wine-dark: #633044;
+      --gold: #b89a6a;
+      --line: rgba(110, 82, 75, .22);
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      color: var(--ink);
+      background:
+        radial-gradient(ellipse at 50% 0%, rgba(135,62,82,.22), transparent 42rem),
+        radial-gradient(circle at 8% 70%, rgba(184,154,106,.08), transparent 24rem),
+        var(--night);
+      font-family: 'DM Sans', sans-serif;
+      padding: 38px 18px 70px;
+    }
+
+    .page {
+      width: min(880px, 100%);
+      margin: 0 auto;
+      position: relative;
+    }
+
+    .top-ornament {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      margin: 0 auto 22px;
+      color: var(--gold);
+      opacity: .9;
+    }
+    .top-ornament::before, .top-ornament::after {
+      content: "";
+      width: min(18vw, 115px);
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--gold));
+    }
+    .top-ornament::after { transform: scaleX(-1); }
+    .top-ornament span { font-size: 15px; letter-spacing: .45em; }
+
+    .letter {
+      position: relative;
+      overflow: hidden;
+      background:
+        radial-gradient(ellipse at 50% 0%, rgba(255,255,255,.82), transparent 32rem),
+        linear-gradient(135deg, #f8f4ec, var(--paper) 55%, #f0e8dc);
+      border: 1px solid rgba(220,202,176,.65);
+      border-radius: 5px;
+      box-shadow: 0 30px 90px rgba(0,0,0,.38), 0 4px 16px rgba(0,0,0,.18);
+      padding: clamp(30px, 7vw, 76px) clamp(22px, 8vw, 88px) 58px;
+    }
+    .letter::before {
+      content: "";
+      position: absolute;
+      inset: 12px;
+      border: 1px solid rgba(184,154,106,.42);
+      pointer-events: none;
+    }
+    .letter::after {
+      content: "";
+      position: absolute;
+      inset: 19px;
+      border: 1px solid rgba(184,154,106,.17);
+      pointer-events: none;
+    }
+
+    .hero {
+      text-align: center;
+      position: relative;
+      z-index: 1;
+      padding: 10px 0 34px;
+      margin-bottom: 36px;
+      border-bottom: 1px solid var(--line);
+    }
+    .heart-wrap {
+      width: 116px;
+      height: 116px;
+      margin: 0 auto 23px;
+      display: grid;
+      place-items: center;
+      position: relative;
+    }
+    .heart-wrap::before, .heart-wrap::after {
+      content: "";
+      position: absolute;
+      border: 1px solid rgba(184,154,106,.55);
+      border-radius: 50%;
+      inset: 0;
+    }
+    .heart-wrap::after { inset: 8px; border-color: rgba(135,62,82,.2); }
+    .heart {
+      width: 64px;
+      height: 64px;
+      color: var(--wine);
+      filter: drop-shadow(0 5px 7px rgba(99,48,68,.16));
+      animation: gentle 4.5s ease-in-out infinite;
+    }
+    @keyframes gentle {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.055); }
+    }
+    h1 {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: clamp(38px, 7vw, 61px);
+      line-height: .98;
+      font-weight: 500;
+      letter-spacing: -.025em;
+      color: #382d33;
+      margin: 0 auto;
+      max-width: 650px;
+    }
+    .hero-rule {
+      width: 62px;
+      height: 1px;
+      background: var(--gold);
+      margin: 24px auto 0;
+      position: relative;
+    }
+    .hero-rule::after {
+      content: "✦";
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%, -50%);
+      color: var(--gold);
+      background: var(--paper);
+      padding: 0 9px;
+      font-size: 12px;
+    }
+
+    .letter-body {
+      position: relative;
+      z-index: 1;
+      max-width: 660px;
+      margin: 0 auto;
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: clamp(19px, 2.4vw, 22px);
+      line-height: 1.58;
+      font-weight: 500;
+      letter-spacing: .005em;
+    }
+    .letter-body p {
+      margin: 0 0 1.18em;
+      text-wrap: pretty;
+    }
+    .letter-body p.opening {
+      font-size: 1.12em;
+      color: var(--wine-dark);
+      margin-bottom: 1.45em;
+    }
+    .letter-body p.transition {
+      margin-top: 1.9em;
+    }
+
+    .poems {
+      position: relative;
+      z-index: 1;
+      margin: 54px auto 0;
+      max-width: 700px;
+    }
+    .poem {
+      padding: 34px 12px 37px;
+      margin: 0 auto;
+      text-align: center;
+      border-top: 1px solid var(--line);
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: clamp(19px, 2.5vw, 23px);
+      line-height: 1.55;
+      font-weight: 500;
+      color: #40343a;
+    }
+    .poem:first-child { border-top: 1px solid var(--line); }
+    .poem p { margin: 0; }
+    .poem p + p { margin-top: 0; }
+    .poem .stanza-gap { height: .75em; }
+    .poem-mark {
+      display: block;
+      color: var(--gold);
+      font-size: 17px;
+      margin-bottom: 17px;
+      letter-spacing: .35em;
+    }
+
+    .signoff {
+      position: relative;
+      z-index: 1;
+      text-align: center;
+      margin: 10px auto 0;
+      padding: 35px 0 8px;
+      border-top: 1px solid var(--line);
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 23px;
+      line-height: 1.6;
+      color: var(--wine-dark);
+    }
+    .signature {
+      font-size: 31px;
+      font-weight: 600;
+    }
+    .signature-heart {
+      color: var(--wine);
+      font-family: sans-serif;
+      font-size: 22px;
+      vertical-align: 2px;
+    }
+
+    .bottom-ornament {
+      text-align: center;
+      color: var(--gold);
+      font-size: 17px;
+      letter-spacing: .6em;
+      margin-top: 30px;
+      opacity: .9;
+    }
+
+    @media (max-width: 560px) {
+      body { padding: 15px 9px 35px; }
+      .letter { padding: 30px 24px 37px; }
+      .letter::before { inset: 8px; }
+      .letter::after { inset: 13px; }
+      .hero { padding-bottom: 27px; margin-bottom: 27px; }
+      .heart-wrap { width: 98px; height: 98px; margin-bottom: 19px; }
+      .heart { width: 54px; height: 54px; }
+      .letter-body { line-height: 1.52; }
+      .poems { margin-top: 35px; }
+      .poem { padding: 27px 2px 30px; line-height: 1.48; }
+      .signoff { padding-top: 27px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+      }
+    }
+
+    @media print {
+      body { background: white; padding: 0; }
+      .page { width: 100%; }
+      .letter { box-shadow: none; border: 0; }
+      .heart { animation: none; }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <div class="top-ornament" aria-hidden="true"><span>✦</span></div>
+
+    <article class="letter">
+      <header class="hero">
+        <div class="heart-wrap" aria-hidden="true">
+          <svg class="heart" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M50 83.5C43.8 77.9 15 56.8 15 34.8C15 21.8 24.2 13 36 13C43.1 13 48.2 16.9 50 22.1C51.8 16.9 56.9 13 64 13C75.8 13 85 21.8 85 34.8C85 56.8 56.2 77.9 50 83.5Z"
+              fill="currentColor" fill-opacity=".12" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/>
+            <path d="M50 76C42.5 69.5 22 53.1 22 36.2C22 26.1 28.5 19.8 37 19.8C43.4 19.8 48.1 24.1 50 29.5C51.9 24.1 56.6 19.8 63 19.8C71.5 19.8 78 26.1 78 36.2C78 53.1 57.5 69.5 50 76Z"
+              stroke="currentColor" stroke-width="1.1" stroke-linejoin="round" opacity=".8"/>
+          </svg>
+        </div>
+        <h1>Una carta para mi querida Ana</h1>
+        <div class="hero-rule" aria-hidden="true"></div>
+      </header>
+
+      <section class="letter-body">
+        <p class="opening">Te dije que te escribiría y lo prometido es deuda, chiquilla, así que aquí vamos.</p>
+
+        <p>Amo cómo eres, tu simpatía y el no rendirte pese a que a veces parezca que vaya todo mal, tus formas de superarte cada día y que, aunque estando mal, sigas adelante.</p>
+
+        <p>Eres muy buena amiga y te preocupas por las tuyas, y cuando estoy mal siempre me animas. Verdaderamente te lo agradezco muchote, así que, cómo no, ahora es mi turno de intentar, aunque sea, hacerte un poquito feliz.</p>
+
+        <p>Odio la fijación en el físico de nuestra sociedad, una fijación que valora más el físico que la personalidad de alguien, llegando hasta la hipérbole de que puede ser tóxica una persona o un cabrón y, aun así, se irán con ella antes que con una buena persona. Odio la sociedad en general por este y mil aspectos, pero esto venía a colación de decirte que, sinceramente, tú lo tienes todo, literalmente. O sea, eres una persona simpática, MUY graciosa y, en lo físico (lo cual, como te digo, tampoco me importa), aun así eres perfecta. Tu pelo negro es hermoso y tu foto de perfil también es bastante acertada y es bonita.</p>
+
+        <p>De verdad, eres una fantasía y, aunque no lo demuestre, te quiero muchote. Te aprecio como probablemente una de las personas más cercanas con las que me hablo por internet.</p>
+
+        <p class="transition">En cuanto a lo de Cádiz, ¿qué quieres que te diga? Sinceramente, si no valora tu tiempo para estar contigo, ya lo valorará otro y él se lo pierde, porque tú no eres una chica del montón ni un número, eres especial, y si no lo ve es, sinceramente, preocupante.</p>
+
+        <p>Porque amar a lo feo es interesante y débil, amar a las rosas es común porque son delicadas, coloridas y destacan entre la vegetación, pero amar a un cardo es extraño y sus espinas te pinchan. Es amar al dolor, amar a pesar de lo que te haga y que, tras ver una parte, te cree una fijación, un límite del que no te puedes olvidar; un límite como ver ese pelo liso como una multiplicidad de belleza de elementos simples, pero que juntos crean lo único, algo irreplicable que hace que lo ame y que, por más que pienso, no puedo poner un símil por ser, como digo, inigualable.</p>
+
+        <p>Pero, pese a todo, tú no eres un cardo, tú eres una rosa por tu belleza evidente que no puede negarse y, para estar con una persona racista o que no te respete, pues estaré sola, porque a la mínima persona que te conozca ya verá lo que vales, ya que es destacable, es imposible de ver y es belleza en su estado más puro.</p>
+
+        <p class="transition">Con esto llego a mi siguiente punto, tu vacío y tus ganas de ser amada: se nota a leguas que de verdad estás mal, tienes mucho, mucho amor y quieres darlo y que te lo devuelvan recíprocamente, mas no debes de fijarte en ello. Recuerda quién eres y, si no lo sabes, descúbrelo. No te trates como mercancía, como un simple collar intercambiable que solo importa por ser llevado. Nonono, tú valórate.</p>
+
+        <p>Encontrarás tarde o temprano mil chicos que quieran contigo, pero no te dejes llevar por el primero. Tú escoge. Como te he dicho, no me gusta la sociedad y yo, como hombre, admito que la mayoría de hombres somos unos cabrones. De mis amigos conozco a alguno que otro que ha estado con 4 a la vez y yo mismo a veces pienso que soy un cabrón en general, pero eso es otro tema del que no se trata hoy.</p>
+
+        <p>Escoge a alguien que te haga feliz, que te ame y respete y te trate como la reina que eres. No te conformes con menos del infinito, pues si el estilo y la persona es el máximo imaginable, a su vez debe serlo lo que está reciba. No confundas lo que digo, no digo que seas interesada, pero ya sabes, que te demuestren amor de todas las formas posibles porque es lo mínimo.</p>
+
+        <p class="transition">¿Qué más, qué más...? Deja pienso...</p>
+
+        <p>Ah, lo de Samuel, creo que así se llamaba, sí.</p>
+
+        <p>Que ese chiquillo no te deje huella. Fue un buen chico por un rato, pero luego te trató mal y no se ha disculpado ni ha vuelto. Ganancias actuales no aseguran rentabilidad futura y él, pese a haberte ayudado en el pasado, ahora no está, y llorar o pasar días de mierda por él no se lo merece nadie y menos una persona buena.</p>
+
+        <p>Duelen las despedidas. Recuerdo que hace tres años o así perdí a uno de mis amigos más cercanos porque se intentó ligar a la que me gustaba y le dije que de qué iba y no me hizo ni puto caso.</p>
+
+        <p>Parece que son dos personas separadas, el Samuel con novia tóxica y el Samuel sin ella, o el cercano y el que se aleja, pero es lo que es. Esa dualidad es la verdad y, pese a haber una de las 2 partes que es una fantasía, hay otra que no te valora, que no demuestra interés por ti y que no te respeta porque prefiere estar con alguien que le trate mal a contigo.</p>
+
+        <p>Todo el mundo tiene derecho a equivocarse y, como te digo, yo soy una persona sumamente equivocada en múltiples aspectos. No te diría esto de él si fuera una equivocación puntual y se hubiera disculpado y hubiera admitido su error, pero lo ha repetido y tal recurrencia demuestra que sus disculpas son nulas porque ha vuelto a hacer algo que te duele como una puñalada y ya sabía que te hacía daño.</p>
+
+        <p>Volvemos al punto de partida: valórate y, si no te valoran, vete. Parece que lo digo muy fácil, pero no. Sé que es difícil y entiendo tu dolor, pero mira a ver si algo te duele y si te lastima día tras día, pues intenta resolver el problema y, si no se puede, córtalo de raíz.</p>
+
+        <p class="transition">No sé cómo terminar la carta. Te querría decir que eres hermosa, que te quiero muchote y que, sinceramente, eres una chica guapísima, que tienes una personalidad como no he visto nunca y que me encantas, pero no quiero que quede raro.</p>
+
+        <p>El caso, Ana, me encantas y amo haberte conocido. Espero que te guste tanto esta carta como a mí me gusta hacértela, y ahí van unos poemas para despedirme.</p>
+      </section>
+
+      <section class="poems" aria-label="Poemas">
+        <div class="poem">
+          <span class="poem-mark" aria-hidden="true">✦ ✧ ✦</span>
+          <p>Te amo, desde el cariño más puto y ferviente,<br>
+          cómo quieren los perros a un hueso o a sus amos,<br>
+          porque, pese a que no se me da bien expresarlo, lo intento,<br>
+          intento demostrar cariño desde dentro<br>
+          y, de tenerte cerca, te diría que a dónde vamos,<br>
+          porque cuando estoy contigo no hace falta más gente.</p>
+        </div>
+
+        <div class="poem">
+          <span class="poem-mark" aria-hidden="true">✦ ✧ ✦</span>
+          <p>De poder pedir algo relacionado contigo,<br>
+          felicidad sería lo que pediría,<br>
+          porque de amabilidad rebosas y de belleza estás llena.<br>
+          Tan linda como las rosas, me sumerjo en ti como en una bañera.<br>
+          Porque cualquier persona con conocerte te amaría<br>
+          y espero que encuentres a ese chico y te haga feliz cada día.</p>
+        </div>
+
+        <div class="poem">
+          <span class="poem-mark" aria-hidden="true">✦ ✧ ✦</span>
+          <p>Así que con este verso me despido sin decirte más cosas,<br>
+          que eres fantástica y que no te sometas a nadie porque eres de lo que no existe,<br>
+          que eres para pájaro alpiste y para niño jugando cometas.<br>
+          Que tus ojos son como de un mosaico hermoso losas<br>
+          y estar sin tu alegría es como ver un cementerio lleno de fosas.</p>
+        </div>
+      </section>
+
+      <footer class="signoff">
+        <div>Con todo mi cariño,</div>
+        <div class="signature">Ray <span class="signature-heart">♥</span></div>
+      </footer>
+
+      <div class="bottom-ornament" aria-hidden="true">✧　✦　✧</div>
+    </article>
+  </main>
+</body>
+</html>
